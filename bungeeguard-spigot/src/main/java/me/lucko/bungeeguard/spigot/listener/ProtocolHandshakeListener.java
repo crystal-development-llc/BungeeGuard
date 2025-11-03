@@ -31,7 +31,7 @@ import com.comphenix.protocol.events.ListenerPriority;
 import com.comphenix.protocol.events.PacketAdapter;
 import com.comphenix.protocol.events.PacketContainer;
 import com.comphenix.protocol.events.PacketEvent;
-import com.comphenix.protocol.injector.temporary.MinimalInjector;
+import com.comphenix.protocol.injector.netty.Injector;
 import com.comphenix.protocol.injector.temporary.TemporaryPlayerFactory;
 import com.comphenix.protocol.wrappers.WrappedChatComponent;
 
@@ -69,7 +69,7 @@ public class ProtocolHandshakeListener extends AbstractHandshakeListener {
         Adapter(Plugin plugin) {
             super(plugin, ListenerPriority.LOWEST, PacketType.Handshake.Client.SET_PROTOCOL);
             try {
-                Class.forName("com.comphenix.protocol.injector.temporary.MinimalInjector");
+                Class.forName("com.comphenix.protocol.wrappers.ping.ServerPingRecord");
                 plugin.getLogger().info("Using modern (v5) ProtocolLib adapter.");
             } catch (ClassNotFoundException e) {
                 plugin.getLogger().info("Using legacy (v4) ProtocolLib adapter.");
@@ -144,7 +144,7 @@ public class ProtocolHandshakeListener extends AbstractHandshakeListener {
             LegacyProtocolKick.kick(player);
         } else {
             // call PlayerConnection#disconnect to ensure the underlying socket is closed
-            MinimalInjector injector = TemporaryPlayerFactory.getInjectorFromPlayer(player);
+            Injector injector = TemporaryPlayerFactory.getInjectorFromPlayer(player);
             injector.disconnect("");
         }
     }
